@@ -160,7 +160,8 @@ async function renderDetail(store,key){
   await addRel('العميل','customers',x=>x.id===data.customerId);await addRel('المجموعة','batches',x=>x.id===data.batchId);await addRel('المحل الحالي','vendors',x=>x.id===data.vendorId);
   await addRel('مصروفات الجهاز','expenses',x=>x.deviceId===key||(x.allocations||[]).some(a=>a.deviceId===key));await addRel('قطع الغيار المستخدمة','usages',x=>x.deviceId===key);await addRel('سجل حركة الجهاز','movements',x=>x.deviceId===key);
  }else if(store==='vendors'){
-  await addRel('الأجهزة الموجودة حالياً بالمحل','devices',x=>x.vendorId===key&&x.location==='atVendor');await addRel('سجل الأجهزة التي استقبلها المحل','movements',x=>x.vendorId===key);await addRel('المصروفات','expenses',x=>x.vendorId===key);
+  const vendorHistory=await all('movements'),latestVendorMove=new Map();for(const m of vendorHistory){const prev=latestVendorMove.get(m.deviceId);if(!prev||String(m.date||'')>=String(prev.date||''))latestVendorMove.set(m.deviceId,m)}const activeVendorDevices=new Set();for(const d of await all('devices')){const last=latestVendorMove.get(d.id);const destination=last?.to;const returned=['معي','تم التسليم','withMe','delivered'].includes(destination);if((d.location==='atVendor'&&(d.vendorId===key||last?.vendorId===key))||(last?.vendorId===key&&!returned&&(!d.location||d.location==='atVendor')))activeVendorDevices.add(d.id)}
+  await addRel('الأجهزة الموجودة حالياً بالمحل','devices',x=>activeVendorDevices.has(x.id));await addRel('سجل الأجهزة التي استقبلها المحل','movements',x=>x.vendorId===key);await addRel('المصروفات','expenses',x=>x.vendorId===key);
  }else if(store==='inventory'){
   await addRel('عمليات السحب','usages',x=>x.inventoryId===key);await addRel('حركة المخزون','stockMovements',x=>x.inventoryId===key);
  }else if(store==='expenses'){
