@@ -281,4 +281,50 @@ $('#backupBtn').onclick=backup;$('#addBtn').onclick=()=>{if(current==='dashboard
  .more-menu{position:absolute;right:auto;left:7px;bottom:calc(100% + 9px);top:auto;width:min(260px,80vw);max-height:65vh}
 }
 @media(max-width:380px){@media(max-width:700px){.top-actions{left:7px;right:7px;gap:3px;padding:6px}.top-actions #addBtn{font-size:10px}}}
+
+/* Unified navy-and-gold visual system */
+:root{
+ --ink:#17243A;--muted:#718096;--bg:#F3F5F8;--paper:#FFFFFF;
+ --line:#D9DEE6;--brand:#17243A;--brand2:#D5AD65;
+ --red:#B65C5C;--green:#477568;--shadow:0 2px 10px #17243a0a
+}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.top{background:var(--ink);color:#fff}
+.logo{background:var(--brand2);color:var(--ink);border-radius:5px}
+.btn,.mini{border-radius:4px;box-shadow:none}
+.btn{background:var(--brand);padding:10px 14px}
+.btn.gold{background:var(--brand2);color:var(--ink)}
+.btn.light,.mini{background:#F3F5F8;color:var(--ink);border:1px solid var(--line)}
+.btn.danger,.mini.del{background:#F8E7E7;color:var(--red);border:1px solid #EBD1D1}
+.sidebar,.stat,.panel,.modal,.device-compact,.relation-card{
+ border-radius:7px;box-shadow:none;border-color:var(--line)
+}
+.sidebar{padding:10px}
+.nav,.nav.active,.nav:hover{border-radius:4px}
+.nav.active,.nav:hover{background:#E9EDF4;color:var(--ink)}
+.page-head h2{color:var(--ink);font-weight:700}
+.panel h3{font-size:13px;color:var(--muted);font-weight:650;margin-bottom:11px}
+.field input,.field select,.field textarea,.search{
+ background:#F3F5F8;border:1px solid #D9DEE6;border-radius:4px;color:var(--ink);
+ box-shadow:none
+}
+.field input:focus,.field select:focus,.field textarea:focus,.search:focus{
+ outline:2px solid #D5AD6544;border-color:#C69B55
+}
+.field label{color:var(--muted);font-weight:600}
+.tag{background:#E3EEE9;color:#477568;border-radius:4px}
+.tag.warn{background:#F7EEDC;color:#A77B36;border-radius:4px}
+.tag.red{background:#F8E7E7;color:#B65C5C;border-radius:4px}
+.detail-item{background:#F3F5F8;border:1px solid var(--line);border-radius:4px}
+.device-state,.recent-status{border-radius:4px;background:#E3EEE9;color:#477568}
+.device-compact{border-radius:7px}
+.relation-card{border-radius:5px}
+.modal{border-radius:8px}
+.notice{border-radius:5px;background:#E5EBF4;color:#17243A}
+.mobile-nav{border-radius:7px;border-color:var(--line);box-shadow:none}
+.mobile-nav .nav.active,.mobile-nav .nav:hover{background:#E9EDF4;color:var(--ink)}
+@media(max-width:700px){
+ .top-actions{border-radius:7px;border-color:var(--line);box-shadow:0 5px 18px #17243a12}
+ .quick-nav .nav.active,.quick-nav .nav:hover,.quick-nav .more-trigger.active{background:#E9EDF4;color:var(--ink)}
+}
 </style>
