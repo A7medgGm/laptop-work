@@ -1,0 +1,12 @@
+{
+  "name": "مدير ورشة اللابتوبات",
+  "short_name": "ورشة",
+  "description": "إدارة العملاء والأجهزة والمصاريف والمخزون دون اتصال",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#142d2b",
+  "icons": []
+}
