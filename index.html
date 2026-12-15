@@ -205,8 +205,7 @@ async function render(){const host=$('#content');if(current==='dashboard'){
  const delivered=ds.filter(x=>x.delivered==='yes'||x.location==='delivered').length;
  const alerts=[];
  if(atRepair)alerts.push('<div class="alert-row"><span>أجهزة لدى محلات الصيانة</span><strong>'+atRepair+'</strong></div>');
- const customersNeeding=cs.filter(c=>{const t=customerTotals(c.id);return t&&t.balance>0});
- for(const c of customersNeeding){const t=customerTotals(c.id);if(t.balance>0)alerts.push('<div class="alert-row"><span>رصيد مطلوب · '+escapeHtml(c.name||'عميل')+'</span><strong>'+money(t.balance)+'</strong></div>')}
+ for(const c of cs){const t=await customerTotals(c.id);if(t.balance>0)alerts.push('<div class="alert-row"><span>رصيد مطلوب · '+escapeHtml(c.name||'عميل')+'</span><strong>'+money(t.balance)+'</strong></div>')}
  host.innerHTML='<div class="page-head"><div><h2>لوحة المتابعة</h2><div class="muted subtle">ملخص سريع لحالة الورشة</div></div></div>'+
  '<div class="dashboard-summary"><div class="summary-card"><small>الأجهزة قيد العمل</small><strong>'+ds.filter(x=>x.location!=='delivered'&&x.delivered!=='yes').length+'</strong></div><div class="summary-card"><small>الدفعات النشطة</small><strong>'+activeBatches+'</strong></div></div>'+
  '<div class="status-grid"><div class="status-tile blue"><small>قيد التجهيز</small><strong>'+inPrep+'</strong></div><div class="status-tile amber"><small>في الصيانة</small><strong>'+atRepair+'</strong></div><div class="status-tile green"><small>جاهز للتسليم</small><strong>'+ready+'</strong></div></div>'+
