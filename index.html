@@ -65,6 +65,27 @@
  .stat{padding:11px}
  .stat strong{font-size:18px}
 }
+
+/* Bottom action dock on phones */
+@media(max-width:700px){
+ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ .top{padding-bottom:14px}
+ .top-actions{
+  position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
+  z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  padding:9px;background:#fff;border:1px solid #dfe8e2;border-radius:17px;
+  box-shadow:0 8px 28px #102b2430;
+ }
+ .top-actions .btn{min-width:0;min-height:46px;padding:10px 5px;font-size:12px;
+  line-height:1.25;white-space:nowrap;border-radius:11px}
+ .top-actions .btn.ghost{background:#edf3ef;color:var(--brand);border:1px solid #e0e9e3}
+ .top-actions .btn.gold{background:var(--brand2);color:#182c29}
+}
+@media(max-width:380px){
+ .top-actions{left:7px;right:7px;gap:5px;padding:7px}
+ .top-actions .btn{font-size:11px;padding:9px 3px}
+}
+
 </style>
 </head>
 <body><div class="app">
