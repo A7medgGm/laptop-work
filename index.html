@@ -70,7 +70,7 @@ async function renderDetail(store,key){
  }
  let extra='';
  if(store==='customers'){const t=await customerTotals(key);extra='<div class="cards"><div class="stat"><small>إجمالي المصروفات</small><strong>'+money(t.cost)+'</strong></div><div class="stat"><small>الدفعات المستلمة</small><strong>'+money(t.paid)+'</strong></div><div class="stat"><small>الرصيد</small><strong class="balance '+(t.balance>=0?'pos':'neg')+'">'+money(t.balance)+'</strong></div></div>'}
- if(store==='devices'){extra='<div class="notice">التكلفة المحسوبة للجهاز: <strong>'+money(await deviceCost(key))+'</strong></div>'}
+ if(store==='devices'){extra='<div class="notice">التكلفة المحسوبة للجهاز: <strong>'+money(await deviceCost(key))+'</strong></div>'}if(store==='batches'){const ex=(await all('expenses')).filter(x=>x.batchId===key).reduce((a,x)=>a+Number(x.amount||0),0);const pa=(await all('payments')).filter(x=>x.batchId===key).reduce((a,x)=>a+Number(x.amount||0),0);const ds=(await all('devices')).filter(x=>x.batchId===key);extra='<div class="cards"><div class="stat"><small>أجهزة المجموعة</small><strong>'+ds.length+'</strong></div><div class="stat"><small>مصروفات المجموعة</small><strong>'+money(ex)+'</strong></div><div class="stat"><small>دفعات المجموعة</small><strong>'+money(pa)+'</strong></div></div>'}
  const rel=[];
  const addRel=async(title,target,filter)=>{const list=(await all(target)).filter(filter);if(list.length)rel.push({title,target,list})};
  if(store==='customers'){
@@ -78,19 +78,22 @@ async function renderDetail(store,key){
  }else if(store==='batches'){
   await addRel('الأجهزة داخل المجموعة','devices',x=>x.batchId===key);await addRel('مصروفات المجموعة','expenses',x=>x.batchId===key);await addRel('دفعات المجموعة','payments',x=>x.batchId===key);
  }else if(store==='devices'){
+  await addRel('العميل','customers',x=>x.id===data.customerId);await addRel('المجموعة','batches',x=>x.id===data.batchId);await addRel('المحل الحالي','vendors',x=>x.id===data.vendorId);
   await addRel('مصروفات الجهاز','expenses',x=>x.deviceId===key||(x.allocations||[]).some(a=>a.deviceId===key));await addRel('قطع الغيار المستخدمة','usages',x=>x.deviceId===key);await addRel('سجل حركة الجهاز','movements',x=>x.deviceId===key);
  }else if(store==='vendors'){
   await addRel('الأجهزة الموجودة/المرتبطة بالمحل','devices',x=>x.vendorId===key);await addRel('المصروفات','expenses',x=>x.vendorId===key);await addRel('حركة الأجهزة','movements',x=>x.vendorId===key);
  }else if(store==='inventory'){
   await addRel('عمليات السحب','usages',x=>x.inventoryId===key);await addRel('حركة المخزون','stockMovements',x=>x.inventoryId===key);
  }else if(store==='expenses'){
-  if(data.deviceId)await addRel('الجهاز المرتبط','devices',x=>x.id===data.deviceId);if(data.batchId)await addRel('المجموعة المرتبطة','batches',x=>x.id===data.batchId);
+  if(data.customerId)await addRel('العميل','customers',x=>x.id===data.customerId);if(data.deviceId)await addRel('الجهاز المرتبط','devices',x=>x.id===data.deviceId);if(data.batchId)await addRel('المجموعة المرتبطة','batches',x=>x.id===data.batchId);if(data.vendorId)await addRel('المحل','vendors',x=>x.id===data.vendorId);
+ }else if(store==='payments'){
+  if(data.customerId)await addRel('العميل','customers',x=>x.id===data.customerId);if(data.batchId)await addRel('المجموعة','batches',x=>x.id===data.batchId);
  }else if(store==='deliveries'){
-  const codes=String(data.deviceIds||'').split(',').map(x=>x.trim()).filter(Boolean);await addRel('الأجهزة التي شملها التسليم','devices',x=>codes.includes(x.code));
+  if(data.customerId)await addRel('العميل','customers',x=>x.id===data.customerId);const codes=String(data.deviceIds||'').split(',').map(x=>x.trim()).filter(Boolean);await addRel('الأجهزة التي شملها التسليم','devices',x=>codes.includes(x.code));
  }else if(store==='usages'){
   await addRel('الجهاز','devices',x=>x.id===data.deviceId);await addRel('قطعة المخزون','inventory',x=>x.id===data.inventoryId);
  }else if(store==='movements'){
-  await addRel('الجهاز','devices',x=>x.id===data.deviceId);
+  await addRel('الجهاز','devices',x=>x.id===data.deviceId);if(data.vendorId)await addRel('المحل','vendors',x=>x.id===data.vendorId);
  }else if(store==='stockMovements'){
   await addRel('قطعة المخزون','inventory',x=>x.id===data.inventoryId);
  }
