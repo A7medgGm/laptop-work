@@ -35,7 +35,8 @@ payments:[['customerId','العميل','ref:customers',true],['batchId','الم�
 inventory:[['customerId','العميل','ref:customers',true],['name','اسم القطعة','text',true],['sku','رقم / كود القطعة','text'],['quantity','الكمية المتاحة','number',true],['unit','الوحدة','text'],['notes','ملاحظات','textarea']],
 usages:[['deviceId','الجهاز','ref:devices',true],['inventoryId','القطعة من المخزون','ref:inventory',true],['quantity','الكمية المسحوبة','number',true],['date','التاريخ','date'],['notes','ملاحظات','textarea']],
 deliveries:[['customerId','العميل','ref:customers',true],['date','تاريخ التسليم','date'],['recipient','اسم المستلم','text'],['deviceIds','الأجهزة (أكواد مفصولة بفاصلة)','text',true],['notes','ملاحظات','textarea']],
-movements:[['deviceId','الجهاز','ref:devices',true],['from','من','text'],['to','إلى','text'],['vendorId','المحل','ref:vendors'],['date','التاريخ','date'],['notes','ملاحظات','textarea']],\nstockMovements:[['inventoryId','قطعة المخزون','ref:inventory',true],['type','نوع الحركة','select:stockType',true],['quantity','الكمية','number',true],['date','التاريخ','date'],['notes','ملاحظات','textarea']]
+movements:[['deviceId','الجهاز','ref:devices',true],['from','من','text'],['to','إلى','text'],['vendorId','المحل','ref:vendors'],['date','التاريخ','date'],['notes','ملاحظات','textarea']],
+stockMovements:[['inventoryId','قطعة المخزون','ref:inventory',true],['type','نوع الحركة','select:stockType',true],['quantity','الكمية','number',true],['date','التاريخ','date'],['notes','ملاحظات','textarea']]
 };
 const selectOptions={batchStatus:[['active','نشطة'],['done','مكتملة'],['paused','معلقة']],location:[['withMe','معي'],['atVendor','عند محل'],['delivered','تم التسليم']],yesno:[['no','لا'],['yes','نعم']],stockType:[['in','إضافة للمخزون'],['out','صرف'],['return','إرجاع']] };
 let db, current='dashboard', editing=null;
